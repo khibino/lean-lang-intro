@@ -53,3 +53,29 @@ example (P : Prop) : ¬¬ (P ∨ ¬ P) := by
 
   -- これは矛盾
   contradiction
+
+example (P : Prop) : (P → True) ↔ True := by
+  exact?
+  -- imp_true_iff P
+
+example (P : Prop) : (True → P) ↔ P := by
+  exact?
+  -- true_imp_iff
+
+example (P Q : Prop) (h : ¬ P ↔ Q) : (P → False) ↔ Q := by
+  rw [show (P → False) ↔ ¬ P from by rfl]
+  rw [h]
+
+example (P Q : Prop) (h : ¬ P ↔ Q) : (P → False) ↔ Q := by
+  exact h
+
+example {P : Prop} : P → P := by
+  intro hp
+  exact hp
+
+example (P : Prop) : ¬ (P ↔ ¬ P) := by
+  intro ⟨pnp, npp⟩
+  have np : ¬ P := by
+    intro p
+    exact pnp p p
+  exact pnp (npp np) (npp np)
