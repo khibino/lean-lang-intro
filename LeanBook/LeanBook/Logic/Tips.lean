@@ -87,3 +87,20 @@ example (P : Prop) : ¬ (P ↔ ¬ P) := by
   have p : P := by
     exact npp (fun p => pnp p p)
   exact pnp p p
+
+/-- 3.2.5 模範解答 -/
+example (P : Prop) : ¬ (P ↔ ¬ P) := by
+  intro h
+
+  have hnp : ¬ P := by
+    intro hq
+    have : ¬ P := by
+      rw [h] at hq
+      exact hq
+    contradiction
+
+  have hp : P := by
+    rw [← h] at hnp
+    exact hnp
+
+  contradiction
