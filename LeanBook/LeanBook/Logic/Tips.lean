@@ -73,9 +73,17 @@ example {P : Prop} : P → P := by
   intro hp
   exact hp
 
+/-- 3.2.5 練習問題 -/
 example (P : Prop) : ¬ (P ↔ ¬ P) := by
   intro ⟨pnp, npp⟩
   have np : ¬ P := by
     intro p
     exact pnp p p
   exact pnp (npp np) (npp np)
+
+/-- 3.2.5 練習問題 ラムダ式使って縮めた -/
+example (P : Prop) : ¬ (P ↔ ¬ P) := by
+  intro ⟨pnp, npp⟩
+  have p : P := by
+    exact npp (fun p => pnp p p)
+  exact pnp p p
